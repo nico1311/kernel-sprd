@@ -272,7 +272,9 @@ struct header_ops {
 				const struct net_device *dev,
 				const unsigned char *haddr);
 	bool	(*validate)(const char *ll_header, unsigned int len);
+#ifndef __GENKSYMS__
 	__be16	(*parse_protocol)(const struct sk_buff *skb);
+#endif
 };
 
 /* These flag bits are private to the generic network queueing
