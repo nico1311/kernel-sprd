@@ -109,8 +109,12 @@ struct lruvec_stat {
 struct mem_cgroup_per_node {
 	struct lruvec		lruvec;
 
+#ifdef __GENKSYMS__
+	struct lruvec_stat __percpu *lruvec_stat;
+#else
 	struct lruvec_stat __percpu *lruvec_stat_cpu;
 	atomic_long_t		lruvec_stat[NR_VM_NODE_STAT_ITEMS];
+#endif
 
 	unsigned long		lru_zone_size[MAX_NR_ZONES][NR_LRU_LISTS];
 
@@ -231,9 +235,13 @@ struct mem_cgroup {
 	struct task_struct	*move_lock_task;
 	unsigned long		move_lock_flags;
 
+#ifdef __GENKSYMS__
+	struct mem_cgroup_stat_cpu __percpu *stat;
+#else
 	struct mem_cgroup_stat_cpu __percpu *stat_cpu;
 	atomic_long_t		stat[MEMCG_NR_STAT];
 	atomic_long_t		events[MEMCG_NR_EVENTS];
+#endif
 
 	unsigned long		socket_pressure;
 
