@@ -31,7 +31,9 @@
 #include <linux/i2c.h>
 #include <linux/idr.h>
 #include <linux/init.h>
+#ifndef __GENKSYMS__ /* Only adds types that the stock modules did not see */
 #include <linux/interrupt.h>
+#endif
 #include <linux/irqflags.h>
 #include <linux/jump_label.h>
 #include <linux/kernel.h>
