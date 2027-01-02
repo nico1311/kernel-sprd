@@ -193,6 +193,7 @@ struct inet6_dev {
 	int			dead;
 
 	u32			desync_factor;
+	u8			rndid[8]; /* Unused: keeps the offsets of the stock modules */
 	struct list_head	tempaddr_list;
 
 	struct in6_addr		token;
