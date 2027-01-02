@@ -3059,19 +3059,8 @@ static int do_wp_page(struct vm_fault *vmf)
 		/* PageKsm() doesn't necessarily raise the page refcount */
 		if (PageKsm(page) || page_count(page) != 1)
 			goto copy;
-		if (!trylock_page(page)){
-			get_page(page);
-			pte_unmap_unlock(vmf->pte, vmf->ptl);
-			lock_page(page);
-			if (!pte_map_lock(vmf)) {
-				unlock_page(page);
-				put_page(page);
-				return VM_FAULT_RETRY;
-			}
-			unlock_page(page);
-			put_page(page);
+		if (!trylock_page(page))
 			goto copy;
-		}
 		if (PageKsm(page) || page_mapcount(page) != 1 || page_count(page) != 1) {
 			unlock_page(page);
 			goto copy;
