@@ -927,6 +927,7 @@ static int irq_err_handle(struct sprd_sdhc_host *host, u32 intmask)
 		while (!(host->int_come &
 			(SPRD_SDHC_BIT_INT_ERR_CMD_TIMEOUT |
 			 SPRD_SDHC_BIT_INT_ERR_DATA_TIMEOUT |
+			 SPRD_SDHC_BIT_INT_ERR_ACMD |
 			 SPRD_SDHC_BIT_INT_ERR_DATA_END |
 			 SPRD_SDHC_BIT_INT_TRAN_END
 		))) {
@@ -1656,14 +1657,14 @@ static int sprd_sdhc_card_busy(struct mmc_host *mmc)
 	sprd_sdhc_runtime_pm_get(host);
 	spin_lock_irqsave(&host->lock, flags);
 
-	/* Check whether DAT[3:0] is 0000 */
+	/* The card holds only DAT0 low while busy; DAT[3:1] may stay high */
 	present_state = sprd_sdhc_readl(host, SPRD_SDHC_REG_32_PRES_STATE);
 
 	mmiowb();
 	spin_unlock_irqrestore(&host->lock, flags);
 	sprd_sdhc_runtime_pm_put(host);
 
-	return !(present_state & SPRD_SDHC_DATA_LVL_MASK);
+	return !(present_state & SPRD_SDHC_DATA0_LVL_MASK);
 }
 
 static void sprd_sdhc_emmc_hw_reset(struct mmc_host *mmc)
