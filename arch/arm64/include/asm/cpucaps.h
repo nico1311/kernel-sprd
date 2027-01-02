@@ -47,11 +47,12 @@
 #define ARM64_SSBS				27
 #define ARM64_WORKAROUND_1188873		28
 #define ARM64_SPECTRE_BHB			29
+#define ARM64_WORKAROUND_1742098		30
 
 #ifdef __GENKSYMS__	/* The stock modules only know the first 28 */
 #define ARM64_NCAPS				28
 #else
-#define ARM64_NCAPS				30
+#define ARM64_NCAPS				31
 #endif
 
 #endif /* __ASM_CPUCAPS_H */
