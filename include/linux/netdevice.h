@@ -160,11 +160,15 @@ static inline bool dev_xmit_complete(int rc)
  *	(unsigned long) so they can be read and written atomically.
  */
 
+#ifdef __GENKSYMS__	/* Same layout */
+#define NET_DEV_STAT(FIELD)	unsigned long FIELD
+#else
 #define NET_DEV_STAT(FIELD)			\
 	union {					\
 		unsigned long FIELD;		\
 		atomic_long_t __##FIELD;	\
 	}
+#endif
 
 struct net_device_stats {
 	NET_DEV_STAT(rx_packets);
@@ -2251,11 +2255,13 @@ struct pcpu_sw_netstats {
 	struct u64_stats_sync   syncp;
 };
 
+#ifndef __GENKSYMS__	/* It was private to the loopback driver */
 struct pcpu_lstats {
 	u64 packets;
 	u64 bytes;
 	struct u64_stats_sync syncp;
 };
+#endif
 
 #define __netdev_alloc_pcpu_stats(type, gfp)				\
 ({									\
