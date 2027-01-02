@@ -524,7 +524,11 @@ struct sched_entity {
 	 * Put into separate cache line so it does not
 	 * collide with read-mostly values above.
 	 */
+#ifdef __GENKSYMS__	/* Same place: the type is aligned now */
+	struct sched_avg		avg ____cacheline_aligned_in_smp;
+#else
 	struct sched_avg		avg;
+#endif
 #endif
 };
 

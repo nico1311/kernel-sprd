@@ -14,9 +14,17 @@
  * @cap_sys_admin: whether %CAP_SYS_ADMIN is required for binding
  */
 struct genl_multicast_group {
+#ifdef __GENKSYMS__
 	char			name[GENL_NAMSIZ];
-	u8			flags;
+#else
+	/*
+	 * The flags are in the last byte of the name, which no group uses: the
+	 * stock modules have arrays of this struct, so its size can't change.
+	 */
+	char			name[GENL_NAMSIZ - 1];
+	u8			flags:7;
 	u8			cap_sys_admin:1;
+#endif
 };
 
 struct genl_ops;
