@@ -2183,7 +2183,7 @@ static void sprd_set_mmc_struct(struct sprd_sdhc_host *host,
 	mmc->f_min = 400000;
 
 	mmc->caps = MMC_CAP_SD_HIGHSPEED | MMC_CAP_MMC_HIGHSPEED |
-		MMC_CAP_ERASE | MMC_CAP_CMD23;
+		MMC_CAP_ERASE | MMC_CAP_CMD23 | MMC_CAP_NEED_RSP_BUSY;
 
 	mmc_of_parse(mmc);
 	mmc_of_parse_voltage(np, &host->ocr_mask);
