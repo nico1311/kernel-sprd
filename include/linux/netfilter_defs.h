@@ -4,6 +4,7 @@
 
 #include <uapi/linux/netfilter.h>
 
-#define NF_MAX_HOOKS	NF_INET_NUMHOOKS
+/* More than NF_INET_NUMHOOKS: keeps the size of struct net for the stock modules */
+#define NF_MAX_HOOKS 8
 
 #endif
