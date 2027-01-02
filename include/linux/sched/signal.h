@@ -119,7 +119,11 @@ struct signal_struct {
 #ifdef CONFIG_POSIX_TIMERS
 
 	/* POSIX.1b Interval Timers */
+#ifdef __GENKSYMS__	/* Same place and size, old name */
+	int			posix_timer_id;
+#else
 	unsigned int		next_posix_timer_id;
+#endif
 	struct list_head	posix_timers;
 
 	/* ITIMER_REAL timer for the process */
