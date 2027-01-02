@@ -28,7 +28,11 @@ static inline void add_latent_entropy(void)
 static inline void add_latent_entropy(void) { }
 #endif
 
+#ifdef __GENKSYMS__	/* The stock modules pass a 32-bit constant: same call */
+extern void get_random_bytes(void *buf, int nbytes);
+#else
 void get_random_bytes(void *buf, size_t len);
+#endif
 size_t __must_check get_random_bytes_arch(void *buf, size_t len);
 u32 get_random_u32(void);
 u64 get_random_u64(void);

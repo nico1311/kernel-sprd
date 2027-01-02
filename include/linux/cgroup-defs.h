@@ -238,8 +238,11 @@ struct css_set {
 	 * List of csets participating in the on-going migration either as
 	 * source or destination.  Protected by cgroup_mutex.
 	 */
+#ifdef __GENKSYMS__	/* Same place, old name */
+	struct list_head mg_preload_node;
+#else
 	struct list_head mg_src_preload_node;
-	struct list_head mg_dst_preload_node;
+#endif
 	struct list_head mg_node;
 
 	/*
@@ -258,6 +261,10 @@ struct css_set {
 
 	/* For RCU-protected deletion */
 	struct rcu_head rcu_head;
+#ifndef __GENKSYMS__
+	/* Last: no other member moves for the stock modules */
+	struct list_head mg_dst_preload_node;
+#endif
 };
 
 struct cgroup {
